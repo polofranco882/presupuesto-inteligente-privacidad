@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Presupuesto Inteligente</title>
+<!-- Destino del QR de las imágenes compartidas (AppConfig.downloadUrl): no
+     mover ni borrar. Al salir en cada tienda, poner su valor en true. -->
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:0;min-height:100vh;display:flex;
+align-items:center;justify-content:center;text-align:center;color:#f0f3f6;background:#0b2a2b}
+main{max-width:420px;padding:32px 24px}h1{font-size:30px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 28px}a,span{display:block;border-radius:14px;padding:15px;margin:12px 0;font-weight:600}
+a{background:#10b981;color:#04150f;text-decoration:none}span{border:1px solid #47706c}
+small a{display:inline;background:none;color:#a9d9c9;font-weight:400;text-decoration:underline}</style></head><body><main>
+<h1>Presupuesto Inteligente</h1><p id="text"></p><div id="stores"></div><small><a id="legal" href="./"></a></small>
+</main><script>
+const LIVE = { ios: false, android: false };
+const URLS = {
+  ios: 'https://apps.apple.com/app/id6851898345',
+  android: 'https://play.google.com/store/apps/details?id=com.presupuestointeligente.app',
+};
+const NAMES = { ios: 'App Store', android: 'Google Play' };
+const T = {
+  es: ['Controla tus gastos, deudas y cuentas. Sin registro y con tus datos en tu teléfono.', 'Descargar en ', 'Muy pronto en ', 'Privacidad'],
+  en: ['Track your expenses, debts and accounts. No sign-up, and your data stays on your phone.', 'Get it on ', 'Coming soon to ', 'Privacy'],
+  pt: ['Controle seus gastos, dívidas e contas. Sem cadastro e com seus dados no seu celular.', 'Baixar em: ', 'Em breve: ', 'Privacidade'],
+};
+const lang = T[navigator.language.slice(0, 2)] ? navigator.language.slice(0, 2) : 'es';
+const [text, get, soon, legal] = T[lang];
+document.documentElement.lang = lang;
+document.getElementById('text').textContent = text;
+document.getElementById('legal').textContent = legal;
+for (const store of ['ios', 'android']) {
+  const el = document.createElement(LIVE[store] ? 'a' : 'span');
+  if (LIVE[store]) el.href = URLS[store];
+  el.textContent = (LIVE[store] ? get : soon) + NAMES[store];
+  document.getElementById('stores').append(el);
+}
+const phone = /iPhone|iPad|iPod/.test(navigator.userAgent) ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : null;
+if (phone && LIVE[phone]) location.replace(URLS[phone]);
+</script></body></html>
